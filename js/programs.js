@@ -2,7 +2,7 @@
 {
 const root=document.getElementById('pmx'); if(root){
 const MONTHS=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
-const C={inp:'#0b5cab',onl:'#1a9a88'};
+const C={inp:'#2F7F79',onl:'#1a9a88'};
 const P={
  'Public programs':{metrics:[['Programs held',22],['People attending',6840],['Watched online',3920],['States reached online',41]],inp:[240,280,350,200,310,0,0,160,400,375,345,260],onl:[270,320,370,290,400,220,0,180,510,480,470,410]},
  'Fellowship':{metrics:[['Fellows enrolled',12],['Mentor sessions',96],['Travel trips completed',19],['Fellows completing',0]],inp:[24,24,24,24,24,12,0,0,24,24,24,12],onl:[0,0,0,0,0,0,0,0,0,0,0,0]},
@@ -35,7 +35,7 @@ function render(){
     const met=rows.filter(x=>x.s[1]==='met').length;
     b.innerHTML=`<div class="ctl"><label for="pmx-g">Grant</label><select id="pmx-g">${Object.keys(GRANTS).map(k=>`<option${k===grant?' selected':''}>${k}</option>`).join('')}</select><span class="muted">Period ${g.period} · Report due <b style="color:var(--text)">${g.due}</b></span></div>
     <div class="gd-card"><div class="scroll"><table class="gd-t"><thead><tr><th>Deliverable</th><th>Target</th><th>Actual</th><th style="width:22%">Progress</th><th>Status</th><th>Counted from</th></tr></thead><tbody>
-    ${rows.map(({r,s,p})=>`<tr><td><b>${r[0]}</b></td><td>${num(r[1])}</td><td>${num(r[2])}</td><td><div class="gd-meter" style="margin:0"><i style="width:${p}%;background:${s[1]==='behind'?'#b07d2b':'#0b5cab'}"></i></div></td><td><span class="gs gs-${s[1]}">${s[2]} ${s[0]}</span></td><td class="sm muted">${r[3]}</td></tr>`).join('')}
+    ${rows.map(({r,s,p})=>`<tr><td><b>${r[0]}</b></td><td>${num(r[1])}</td><td>${num(r[2])}</td><td><div class="gd-meter" style="margin:0"><i style="width:${p}%;background:${s[1]==='behind'?'#b07d2b':'#2F7F79'}"></i></div></td><td><span class="gs gs-${s[1]}">${s[2]} ${s[0]}</span></td><td class="sm muted">${r[3]}</td></tr>`).join('')}
     </tbody></table></div></div>
     <div class="gd-card"><h4>Numbers for the narrative</h4><p class="letter" style="margin:0">${rows.map(({r})=>`${r[0]}: <b>${num(r[2])}</b> against a goal of ${num(r[1])}.`).join(' ')} ${met} of ${rows.length} deliverables met so far.${rows.some(x=>x.s[1]==='behind')?' <span class="muted">Behind-target items need a sentence of explanation before the report is sent.</span>':''}</p>
     <p class="muted sm">Staff write the story. Salesforce supplies the numbers, so they match what the board saw.</p></div>`;

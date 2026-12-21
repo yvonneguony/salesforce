@@ -1,6 +1,6 @@
 // Governance dashboard prototype. Every name and number is fictional.
 {
-const C={board:'#0b5cab',members:'#1a9a88',partners:'#b07d2b',last:'#a39a88'};
+const C={board:'#2F7F79',members:'#1a9a88',partners:'#b07d2b',last:'#a39a88'};
 const money=n=>'$'+Math.round(n).toLocaleString('en-US');
 const k=n=>n>=1e6?'$'+(n/1e6).toFixed(2)+'M':'$'+Math.round(n/1000)+'K';
 const AS_OF='Dec 15, 2026', PREV='Nov 15, 2026';

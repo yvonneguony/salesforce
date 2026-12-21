@@ -3,7 +3,7 @@
   const root = document.getElementById('partner-demo');
   const S = window.SAMPLE;
   const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-  const COLORS = {'University':'#0b5cab','Community college':'#2f8f83','K-12':'#d07a2d','Museum':'#7a4fa3','Nonprofit':'#3d3d3d'};
+  const COLORS = {'University':'#2F7F79','Community college':'#2f8f83','K-12':'#d07a2d','Museum':'#7a4fa3','Nonprofit':'#3d3d3d'};
   const proj = d3.geoAlbersUsa().scale(1300).translate([487.5, 305]);
   const geo = d3.geoPath(proj);
   const miles = (a, b) => d3.geoDistance([a.lon, a.lat], [b.lon, b.lat]) * 3958.8;
