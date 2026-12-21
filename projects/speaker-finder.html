@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Speaker finder | Yvonne Guo</title>
+<meta name="claude:search" content="Personal portfolio website for a Salesforce administrator. Visitors read case studies on Salesforce flows, event registration, troubleshooting and data cleanup, and try an interactive partner map and speaker finder with sample data. Warm beige design with blue accents.">
+<meta name="description" content="Yvonne Guo, Salesforce Certified Administrator and Business Analyst. Case studies in Salesforce for nonprofit programs, fundraising, membership, and reporting.">
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<nav class="nav"><div class="wrap"><a class="brand" href="../index.html">Yvonne Guo</a><ul><li><a href="../index.html">Work</a></li><li><a href="../about.html">About</a></li></ul></div></nav>
+
+<header class="case-head"><div class="wrap"><p class="eyebrow">Case study</p><h1>A speaker finder for a large member network</h1><div class="meta"><div><b>Role</b>Designed and built</div><div><b>Tools</b>Python, JavaScript, Static Resources, Visualforce</div><div><b>Users</b>Program and events staff</div></div></div></header>
+<div class="wrap case"><nav class="toc"><a href="#demo">Try it</a><a href="#problem">The problem</a><a href="#salesforce">How it ties to Salesforce</a><a href="#built">What I built</a><a href="../index.html#work" style="margin-top:16px">&larr; All work</a></nav><article><h2 id="demo">Try it</h2><p>All people and record IDs here are fictional. Search by name, organization, or topic, filter by expertise and state, then select people and add them to a campaign as invited speakers.</p>
+<div class="demo" id="speaker-demo">
+<div class="sf-controls"><input type="search" id="sf-q" placeholder="Search name, organization, topic" aria-label="Search"><select id="sf-state" aria-label="State"></select><label><input type="checkbox" id="sf-only" checked> Potential speakers only</label></div>
+<div class="chips" id="sf-topics"></div>
+<p class="muted" id="sf-count" style="margin:0 0 10px"></p>
+<div class="sf-grid"></div>
+<div class="sf-bar" hidden><span id="sf-n"></span><select id="sf-camp" aria-label="Campaign"></select><button class="btn primary sm" id="sf-add">Add to campaign</button><span id="sf-msg"></span></div>
+<p class="muted" style="margin:12px 0 0">Sample data. Nothing here is a real person or record.</p></div><h2 id="problem">The problem</h2><p>Before almost every program, someone asks: who in our network could speak or moderate on this topic? Our member list is long, and expertise was recorded as free text, written differently by different people over many years. Finding the right three names meant scrolling and guessing.</p><h2 id="salesforce">How it ties to Salesforce</h2><div class="layers"><div class="panel"><p class="st-built">Built and in use</p><h3>Inside Salesforce</h3><p>Member data is exported from Salesforce, cleaned, and packaged as a Static Resource behind a Visualforce tab, available only to staff with the permission set.</p></div><div class="panel"><p class="st-demo">Shown in this demo</p><h3>Linked to records</h3><p>Each card keeps its Contact ID, so staff can open the record, and selected people can be added to an event campaign as invited speakers.</p></div></div><h2 id="built">What I built</h2><ul>
+<li><b>Expertise from free text.</b> A short Python script groups the many ways people described their work into a small set of topics that staff can filter by.</li>
+<li><b>Speaker flag.</b> Staff can mark people as potential speakers, and the finder shows them first by default.</li>
+<li><b>Cards built for a quick decision.</b> Name, title, organization, location, and topics on one card, plus links to look someone up before reaching out.</li>
+</ul></article></div>
+
+<footer><div class="wrap"><span>&copy; 2026 Yvonne Guo</span><span><a href="mailto:yutong.g.work@gmail.com">yutong.g.work@gmail.com</a> &nbsp;&middot;&nbsp; <a href="../Yvonne_Guo_Resume.pdf" target="_blank" rel="noopener">Resume</a></span></div></footer>
+<script src="../js/main.js"></script>
+<script src="../js/sample-data.js"></script>
+<script src="../js/speaker-finder.js"></script>
+</body>
+</html>

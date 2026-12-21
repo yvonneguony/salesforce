@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hybrid event registration | Yvonne Guo</title>
+<meta name="claude:search" content="Personal portfolio website for a Salesforce administrator. Visitors read case studies on Salesforce flows, event registration, troubleshooting and data cleanup, and try an interactive partner map and speaker finder with sample data. Warm beige design with blue accents.">
+<meta name="description" content="Yvonne Guo, Salesforce Certified Administrator and Business Analyst. Case studies in Salesforce for nonprofit programs, fundraising, membership, and reporting.">
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<nav class="nav"><div class="wrap"><a class="brand" href="../index.html">Yvonne Guo</a><ul><li><a href="../index.html">Work</a></li><li><a href="../about.html">About</a></li></ul></div></nav>
+
+<header class="case-head"><div class="wrap"><p class="eyebrow">Case study</p><h1>A hybrid event registration system that runs without manual emails</h1><div class="meta"><div><b>Role</b>Designed, built, and tested</div><div><b>Tools</b>Record-Triggered Flow, FormAssembly, Campaigns, Email Alerts</div><div><b>Scope</b>2 events at launch, built to reuse for future events</div></div></div></header>
+<div class="wrap case"><nav class="toc"><a href="#problem">The problem</a><a href="#architecture">Architecture</a><a href="#decisions">Key decisions</a><a href="#testing">Testing</a><a href="#next">What's next</a><a href="../index.html#work" style="margin-top:16px">&larr; All work</a></nav><article><h2 id="problem">The problem</h2><p>Our public programs moved to a hybrid format: an in-person audience in New York plus a YouTube livestream. In-person guests need a QR code for check-in and reminders with the address. Livestream viewers need a watch link. People cancel, the room fills up, and some guests switch formats. The existing automation was built for a different, more complex members' event, and copying it meant carrying over logic we didn't need.</p><h2 id="architecture">Architecture</h2><div class="diagram"><svg viewBox="0 0 900 360" xmlns="http://www.w3.org/2000/svg">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#6a6458"/></marker></defs>
+<g font-size="13" fill="#1f2328">
+<rect x="20" y="60" width="170" height="56" rx="8" fill="#fbf8f2" stroke="#d9d0bf"/><text x="105" y="84" text-anchor="middle" font-weight="600">In-person form</text><text x="105" y="103" text-anchor="middle" fill="#6a6458" font-size="12">writes General Attendee</text>
+<rect x="20" y="150" width="170" height="56" rx="8" fill="#fbf8f2" stroke="#d9d0bf"/><text x="105" y="174" text-anchor="middle" font-weight="600">Livestream form</text><text x="105" y="193" text-anchor="middle" fill="#6a6458" font-size="12">writes Virtual Participant</text>
+<rect x="20" y="240" width="170" height="56" rx="8" fill="#fbf8f2" stroke="#d9d0bf"/><text x="105" y="264" text-anchor="middle" font-weight="600">Staff updates</text><text x="105" y="283" text-anchor="middle" fill="#6a6458" font-size="12">Cancelled, Waitlist</text>
+<rect x="270" y="130" width="180" height="96" rx="10" fill="#e6eef7" stroke="#0b5cab"/><text x="360" y="166" text-anchor="middle" font-weight="600">Campaign Member</text><text x="360" y="186" text-anchor="middle" fill="#6a6458" font-size="12">Status is the</text><text x="360" y="203" text-anchor="middle" fill="#6a6458" font-size="12">single source of truth</text>
+<rect x="540" y="30" width="340" height="80" rx="8" fill="#fbf8f2" stroke="#d9d0bf"/><text x="556" y="56" font-weight="600">Flow A · New registrations + reminders</text><text x="556" y="77" fill="#6a6458" font-size="12">Confirmation with QR code or livestream link</text><text x="556" y="95" fill="#6a6458" font-size="12">3 scheduled reminders from the event date</text>
+<rect x="540" y="140" width="340" height="80" rx="8" fill="#fbf8f2" stroke="#d9d0bf"/><text x="556" y="166" font-weight="600">Flow B · Status changes</text><text x="556" y="187" fill="#6a6458" font-size="12">Cancellation email, off-waitlist confirmation,</text><text x="556" y="205" fill="#6a6458" font-size="12">new confirmation when someone switches format</text>
+<rect x="540" y="250" width="340" height="80" rx="8" fill="#fbf8f2" stroke="#d9d0bf"/><text x="556" y="276" font-weight="600">Flow C · Capacity alert</text><text x="556" y="297" fill="#6a6458" font-size="12">Counts in-person registrants against the</text><text x="556" y="315" fill="#6a6458" font-size="12">campaign's Event Capacity, emails staff at the cap</text>
+</g>
+<g stroke="#6a6458" stroke-width="1.4" fill="none" marker-end="url(#ar)">
+<path d="M190,88 C230,88 230,160 268,165"/><path d="M190,178 L268,178"/><path d="M190,268 C230,268 230,196 268,192"/>
+<path d="M450,160 C500,160 490,70 538,70"/><path d="M450,178 L538,180"/><path d="M450,198 C500,198 490,290 538,290"/>
+</g></svg></div>
+<figcaption>Forms and staff only ever change the Campaign Member status. Each flow reacts to a different kind of change.</figcaption><h2 id="decisions">Key decisions</h2><ul>
+<li><b>Two forms instead of one.</b> I first proposed a single form with an attendance question. The team was concerned registrants would mix up the options, and the two groups need different follow-up anyway. Separate forms made each confirmation path simple.</li>
+<li><b>Status as the only input.</b> Forms write <code>General Attendee</code> or <code>General Virtual Participant</code>. Staff change statuses by hand for waitlists and cancellations. The flows never guess from other fields.</li>
+<li><b>Update or create, never just create.</b> The form connector originally created a Campaign Member every time, which failed with "Already a campaign member" when someone registered twice. Switching to update-if-found fixed it and made a second submission change the person's format instead of erroring.</li>
+<li><b>A separate flow for status changes.</b> Scheduled reminders require the flow to run only when a record newly meets its entry conditions. That same setting meant a change from General Attendee to Cancelled never re-ran the flow, so cancellation emails never sent. Moving status-change emails into their own flow, set to run every time the status changes, fixed it without losing the reminders.</li>
+<li><b>Capacity read from the campaign.</b> The alert compares the in-person count to an Event Capacity field on each campaign, so a 50-seat event and a 100-seat event use the same flow. It counts only General Attendee, not livestream, cancelled, or waitlisted registrants.</li>
+<li><b>Manual waitlist on purpose.</b> When the alert fires, staff switch the in-person form to write Waitlist. We kept this step human so the team can decide whether to squeeze in a few more seats.</li>
+</ul><h2 id="testing">Testing</h2><p>I tested with a dedicated test campaign and test contacts, temporarily added to the flow's entry conditions, then removed. Cases included: register in person, register for the livestream, register twice, cancel, move off the waitlist, switch formats, and hit capacity with Event Capacity set to 2. For reminders, I checked the Time-Based Automations queue to confirm each record had its three reminders scheduled at 9:00 AM and 4:00 PM, not overnight.</p><h2 id="next">What's next</h2><p>The flows still list campaign IDs in their entry conditions. The next step is a <code>Hybrid Public Program</code> checkbox on Campaign, editable only by admins, so a new event only needs the box checked and the standard statuses added.</p></article></div>
+
+<footer><div class="wrap"><span>&copy; 2026 Yvonne Guo</span><span><a href="mailto:yutong.g.work@gmail.com">yutong.g.work@gmail.com</a> &nbsp;&middot;&nbsp; <a href="../Yvonne_Guo_Resume.pdf" target="_blank" rel="noopener">Resume</a></span></div></footer>
+<script src="../js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Data quality | Yvonne Guo</title>
+<meta name="claude:search" content="Personal portfolio website for a Salesforce administrator. Visitors read case studies on Salesforce flows, event registration, troubleshooting and data cleanup, and try an interactive partner map and speaker finder with sample data. Warm beige design with blue accents.">
+<meta name="description" content="Yvonne Guo, Salesforce Certified Administrator and Business Analyst. Case studies in Salesforce for nonprofit programs, fundraising, membership, and reporting.">
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<nav class="nav"><div class="wrap"><a class="brand" href="../index.html">Yvonne Guo</a><ul><li><a href="../index.html">Work</a></li><li><a href="../about.html">About</a></li></ul></div></nav>
+
+<header class="case-head"><div class="wrap"><p class="eyebrow">Case study</p><h1>Data quality and cleanup</h1><div class="meta"><div><b>Role</b>Analyst and admin</div><div><b>Tools</b>DataGroomr, SOQL, NPSP, Data Import Wizard, Reports</div><div><b>Focus</b>One record per person and accurate counts</div></div></div></header>
+<div class="wrap case"><nav class="toc"><a href="#why">Why it matters</a><a href="#datagroomr">DataGroomr: datasets, dedupe, cleanse, transform</a><a href="#households">Cleaning up anonymous households</a><a href="#imports">Importing campaign members without duplicates</a><a href="#rollups">Pain point: our giving numbers don't match</a><a href="#dupes">Duplicate management</a><a href="../index.html#work" style="margin-top:16px">&larr; All work</a></nav><article><h2 id="why">Why it matters</h2><p>Every automation above depends on records being right: one contact per person, the right household, the right campaign. A lot of my time goes to making sure imports and cleanups don't create new problems while fixing old ones.</p><h2 id="datagroomr">DataGroomr: datasets, dedupe, cleanse, transform</h2><p>Salesforce's own duplicate rules catch exact matches as records are created. DataGroomr finds the near matches already in the org ("Bob Smith" and "Robert Smith" at the same address) and lets me review and merge them in batches. I don't run it on everything at once. I split the org into datasets and give each one its own matching and merge rules, because a duplicate board member and a duplicate newsletter subscriber are not the same risk.</p>
+<div class="scroll"><table><thead><tr><th>Dataset</th><th>Which records</th><th>How a match is found</th><th>How merges happen</th></tr></thead><tbody>
+<tr><td><b>Leadership and major donors</b></td><td>Board, honorary roles, and anyone with large lifetime giving</td><td>Name plus email or address</td><td>Reviewed one by one. Never merged automatically.</td></tr>
+<tr><td><b>Members</b></td><td>Contacts with an active or past membership</td><td>Name plus email, or name plus mailing address</td><td>Reviewed in small batches. The record with the membership history is kept.</td></tr>
+<tr><td><b>Donors</b></td><td>Contacts with at least one gift</td><td>Name plus email, address, or phone</td><td>Batches after review. Gifts and soft credits move to the kept record.</td></tr>
+<tr><td><b>Event and newsletter contacts</b></td><td>People with only event registrations or email sign-ups</td><td>Email, or name plus organization</td><td>High-confidence matches merged in bulk, the rest reviewed.</td></tr>
+<tr><td><b>Organizations</b></td><td>Partner, corporate, and foundation Accounts</td><td>Name variations plus website or city</td><td>Reviewed, since affiliations and grants hang off the Account.</td></tr>
+<tr><td><b>Households</b></td><td>NPSP Household Accounts</td><td>Mailing address plus last name</td><td>Reviewed. Empty placeholder households found with <a href="#households">SOQL</a> first.</td></tr>
+</tbody></table></div>
+<div class="dg-rules">
+<div><h4>Dedupe: which record survives</h4><ul>
+<li>Keep the record with the most history: gifts, memberships, campaign activity.</li>
+<li>If that's a tie, keep the most recently updated one.</li>
+<li>Field by field: keep a filled value over a blank, and the newest email and address.</li>
+<li>Never merge two records whose emails clearly belong to different people, however similar the names.</li>
+</ul></div>
+<div><h4>Cleanse: fixing values in place</h4><ul>
+<li>State and country written one way: "NY," "United States."</li>
+<li>Emails in lowercase, with spaces removed.</li>
+<li>Phone numbers in one format.</li>
+<li>Names in normal capitalization, without trailing spaces or extra punctuation.</li>
+</ul></div>
+<div><h4>Transform: rules applied on a schedule</h4><ul>
+<li>"USA," "U.S.," and "US" become "United States."</li>
+<li>Salutations standardized: "Dr", "dr." become "Dr."</li>
+<li>Organization suffixes made consistent, like "Inc" and "Inc.", so name matching works better.</li>
+<li>New import files are checked for duplicates against Salesforce before loading.</li>
+</ul></div>
+</div>
+<div class="note"><b>Order matters:</b> cleanse and transform first, then dedupe. "NY" and "New York" look like different addresses until they're written the same way.</div><h2 id="households">Cleaning up anonymous households</h2><p>Our org had a large number of placeholder "Anonymous" household accounts. Before merging or deleting any, I needed a list of the ones that were truly empty: no gifts, no other relationships worth keeping.</p>
+<p>My first query used several <code>NOT IN</code> subqueries and hit SOQL's limit of two semi-join subqueries. I rewrote it to use NPSP's rollup fields on the account (gift counts and totals) for the gift checks, which kept the query to two subqueries and made it faster to review.</p>
+<pre><code>SELECT Id, Name, npo02__NumberOfClosedOpps__c
+FROM Account
+WHERE Name LIKE 'Anonymous%'
+  AND npo02__NumberOfClosedOpps__c = 0
+  AND Id NOT IN (SELECT npsp__Primary_Affiliation__c FROM Contact)</code></pre>
+<figcaption>Simplified version. The real query had additional filters.</figcaption><h2 id="imports">Importing campaign members without duplicates</h2><p>For an invitation list of around 100 guests, I needed to add existing contacts to a campaign with a specific status. The Data Import Wizard's Accounts and Contacts option kept failing on account matching, and the Campaign Members option only matches on Salesforce ID, not email.</p>
+<p>I exported the contacts with their IDs from a report, built the import file with the Contact ID and the target status, and used the Campaign Members import. Every row matched an existing contact, so no duplicate contacts were created.</p><h2 id="rollups">Pain point: our giving numbers don't match</h2><div class="pain">
+<p class="pain-q">"The dashboard says $412,000, finance says $398,500, and the donor's record says something else. Which one goes in the board packet?"</p>
+<div class="pain-grid">
+<div><h4>Why the numbers drift apart</h4><ul>
+<li><b>Different dates.</b> Salesforce counts a gift on its close date. Finance counts it when the money is deposited. A December 30 check can land in two different years.</li>
+<li><b>Pledges and payments.</b> A $10,000 pledge paid in two parts is one gift to the fundraiser and two deposits to finance.</li>
+<li><b>Who gets credit.</b> A gift from a family foundation or a donor-advised fund belongs to the fund (hard credit), and the person behind it gets a soft credit. Add both and the total is counted twice.</li>
+<li><b>Summary fields lag.</b> NPSP keeps running totals on each contact and account. They recalculate on a schedule, so they can be a day behind the gifts themselves.</li>
+<li><b>Not every Opportunity is a gift.</b> Gala tables, event tickets, and in-kind gifts are money or value, but only part of a ticket is deductible, and in-kind isn't cash.</li>
+<li><b>Refunds and write-offs.</b> A refunded ticket or a pledge that will never be paid has to be updated in Salesforce too, or it keeps counting.</li>
+</ul></div>
+<div><h4>How I think about it</h4><ul>
+<li><b>Agree on the question first.</b> "Raised this year" for the board and "revenue this year" for finance are both right. They're just different questions, so each report says which one it answers.</li>
+<li><b>Go back to the gifts.</b> For anything that goes into a letter, a report, or a decision, I count from the gift records themselves, not the summary fields.</li>
+<li><b>Count each dollar once.</b> Hard credits for totals, soft credits for recognition, and never both in one sum.</li>
+<li><b>Keep tickets and gala apart.</b> Their own record types, so they can be included or left out on purpose.</li>
+<li><b>Reconcile every month, not every December.</b> A short list of differences, each with a reason (timing, pledge, in-kind, refund), is easier to explain than one big gap at year-end.</li>
+<li><b>Store the reference.</b> A check number or the payment processor's ID on each gift turns matching with finance into a lookup.</li>
+</ul></div></div>
+<div class="note"><b>What happened in practice:</b> for a year-end giving review, my first report used the summary totals on each contact. Spot-checks showed gaps, and gifts made through a company didn't appear under the person. I rebuilt it from the gifts themselves, and it surfaced one corporate event sponsorship that had been counted as a personal gift. I flagged it before the list went into any outreach.</div>
+</div><h2 id="dupes">Duplicate management</h2><p>My approach to duplicates: find them with matching rules and reports first, decide on a surviving record using the most complete and most recently active data, and merge in small batches so mistakes are easy to catch.</p>
+</article></div>
+
+<footer><div class="wrap"><span>&copy; 2026 Yvonne Guo</span><span><a href="mailto:yutong.g.work@gmail.com">yutong.g.work@gmail.com</a> &nbsp;&middot;&nbsp; <a href="../Yvonne_Guo_Resume.pdf" target="_blank" rel="noopener">Resume</a></span></div></footer>
+<script src="../js/main.js"></script>
+</body>
+</html>

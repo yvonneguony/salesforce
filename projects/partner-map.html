@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Partner map | Yvonne Guo</title>
+<meta name="claude:search" content="Personal portfolio website for a Salesforce administrator. Visitors read case studies on Salesforce flows, event registration, troubleshooting and data cleanup, and try an interactive partner map and speaker finder with sample data. Warm beige design with blue accents.">
+<meta name="description" content="Yvonne Guo, Salesforce Certified Administrator and Business Analyst. Case studies in Salesforce for nonprofit programs, fundraising, membership, and reporting.">
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<nav class="nav"><div class="wrap"><a class="brand" href="../index.html">Yvonne Guo</a><ul><li><a href="../index.html">Work</a></li><li><a href="../about.html">About</a></li></ul></div></nav>
+
+<header class="case-head"><div class="wrap"><p class="eyebrow">Case study</p><h1>A partner map that connects back to Salesforce</h1><div class="meta"><div><b>Role</b>Designed and built</div><div><b>Tools</b>D3, Static Resources, Visualforce, Permission Sets</div><div><b>Users</b>Program staff planning events and visits</div></div></div></header>
+<div class="wrap case"><nav class="toc"><a href="#demo">Try it</a><a href="#problem">The problem</a><a href="#salesforce">How it ties to Salesforce</a><a href="#built">What I built</a><a href="../index.html#work" style="margin-top:16px">&larr; All work</a></nav><article><h2 id="demo">Try it</h2><p>All organizations, campaigns, and record IDs here are fictional. Click a dot to see its record. Choose a campaign to see partners near the event city, or select an area on the map and add those partners to a campaign.</p>
+<div class="demo" id="partner-demo">
+<div class="pm-top"><label for="pm-campaign">Opened from campaign</label><select id="pm-campaign"></select><button class="chip" id="pm-brush">Select an area</button></div>
+<div class="pm-grid"><div><div class="pm-map"></div><div class="pm-legend"></div></div><div class="pm-side"></div></div>
+<p class="muted" style="margin:12px 0 0">Sample data. Nothing here is a real organization or record.</p></div><h2 id="problem">The problem</h2><p>Our program team works with partner schools, universities, and community organizations across the country. When planning a workshop or a visit, the first question is always "who do we already know near there?" The answer was in a list sorted by name, so staff had to know the geography in their heads.</p><h2 id="salesforce">How it ties to Salesforce</h2><div class="layers"><div class="panel"><p class="st-built">Built and in use</p><h3>Inside Salesforce</h3><p>The map runs as a Static Resource behind a Visualforce tab. A permission set controls who can open it, so partner contacts stay behind the same login as the records.</p></div><div class="panel"><p class="st-demo">Shown in this demo</p><h3>Linked to records</h3><p>Each dot keeps its Account ID, so it can open the record. Selecting partners near an event city and adding them to that event's campaign hands them straight to the event registration flows.</p></div></div><h2 id="built">What I built</h2><ul>
+<li><b>Coordinates, not just states.</b> I plotted each partner by city coordinates. For travel planning, "near Chicago" matters more than "in Illinois," and two partners in the same state can be hundreds of miles apart.</li>
+<li><b>Cleanup before mapping.</b> Partner records had inconsistent city and organization names across years. I consolidated duplicates so each organization appears once with its full partnership history.</li>
+<li><b>Packaged for Salesforce.</b> The page, its data, the D3 library, and fonts are bundled into one Static Resource with no outside requests, wrapped in a Visualforce page and tab, with access through a permission set.</li>
+</ul></article></div>
+
+<footer><div class="wrap"><span>&copy; 2026 Yvonne Guo</span><span><a href="mailto:yutong.g.work@gmail.com">yutong.g.work@gmail.com</a> &nbsp;&middot;&nbsp; <a href="../Yvonne_Guo_Resume.pdf" target="_blank" rel="noopener">Resume</a></span></div></footer>
+<script src="../js/main.js"></script>
+<script src="../js/d3.min.js"></script>
+<script src="../js/states.js"></script>
+<script src="../js/sample-data.js"></script>
+<script src="../js/partner-map.js"></script>
+</body>
+</html>

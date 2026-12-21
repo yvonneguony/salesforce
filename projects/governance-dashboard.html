@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Governance dashboard | Yvonne Guo</title>
+<meta name="claude:search" content="Personal portfolio website for a Salesforce administrator. Visitors read case studies on Salesforce flows, event registration, troubleshooting and data cleanup, and try an interactive partner map and speaker finder with sample data. Warm beige design with blue accents.">
+<meta name="description" content="Yvonne Guo, Salesforce Certified Administrator and Business Analyst. Case studies in Salesforce for nonprofit programs, fundraising, membership, and reporting.">
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<nav class="nav"><div class="wrap"><a class="brand" href="../index.html">Yvonne Guo</a><ul><li><a href="../index.html">Work</a></li><li><a href="../about.html">About</a></li></ul></div></nav>
+
+<header class="case-head"><div class="wrap"><p class="eyebrow">Case study</p><h1>A board dashboard for giving, contributions, and engagement, with numbers people can trust</h1><div class="meta"><div><b>Role</b>Requirements, design, prototype</div><div><b>Tools</b>NPSP Opportunities and soft credits, Affiliations, Campaigns, Reports, Lightning Dashboards, Reporting Snapshots</div><div><b>Audience</b>Board chair, executive director, development and finance staff</div></div></div></header>
+<div class="wrap case"><nav class="toc"><a href="#brief">The brief</a><a href="#translate">From their words to Salesforce</a><a href="#demo">Try it</a><a href="#build">How it's built</a><a href="#decisions">Key decisions</a><a href="#testing">How I'd check it</a><a href="../index.html#work" style="margin-top:16px">&larr; All work</a></nav><article><h2 id="brief">The brief</h2><p>Before each board meeting, staff exported reports to Excel, rebuilt the same charts, and pasted them into slides. Every month someone asked why a number was different from last month's, and nobody could answer quickly because the definitions lived in people's heads.</p>
+<p>Leadership wanted one place to see three groups together: <b>the board</b>, <b>members</b>, and <b>partner organizations</b>. For each, what they contributed and how engaged they are.</p><h2 id="translate">From their words to Salesforce</h2><div class="scroll"><table class="tr"><thead><tr><th style="width:38%">What leadership asked</th><th>How it works in Salesforce</th></tr></thead><tbody><tr><td>"How many board members have given this year?"</td><td><b>Board giving participation</b>: current directors (an Affiliation with role Director and status Current) who have at least one Closed Won gift or soft credit with a Close Date this year, divided by all current directors.</td></tr><tr><td>"Count my gift from our family foundation."</td><td>NPSP soft credits. The foundation's gift sits on its Account, and the director gets a soft credit, so the gift counts toward participation once and isn't added to the total twice.</td></tr><tr><td>"A pledge is a promise, not money in the bank."</td><td>Pledged and Closed Won are separate columns everywhere. Participation and totals use Closed Won only, and the pledged amount is shown beside the total.</td></tr><tr><td>"Who did each director bring in?"</td><td>A <b>Solicitor</b> soft credit role on gifts from other donors. "Raised through directors" sums those, separate from directors' own gifts.</td></tr><tr><td>"Are directors showing up?"</td><td>Board meetings are Campaigns of type Board Meeting. Attendance is Campaign Member status Attended. Program events use the same status, so meetings and events come from one place.</td></tr><tr><td>"How engaged are our members and partners?"</td><td>Members: renewal rate, members who gave, and members who attended a member-only event. Partners: Accounts with a Partner Type, their contributions by record type (sponsorship, grant, in-kind), open pipeline, and how many of their staff came to events.</td></tr><tr><td>"Why is this number different from last month's?"</td><td>Every number shows an as-of date and a written definition. A monthly reporting snapshot saves the totals on the 15th, so each tile can say what last month's packet showed and what changed since.</td></tr><tr><td>"Stop sending me spreadsheets."</td><td>A Lightning dashboard with a subscription that emails the chair and the development director on the first of each month. The board packet links to it instead of pasting numbers.</td></tr></tbody></table></div><h2 id="demo">Try it</h2><p>Switch between the tabs, hover the charts, and open "Definition and change since last packet" on any tile. Everything here is fictional.</p><div class="demo" id="gd"></div><h2 id="build">How it's built</h2><ol class="steps-list">
+<li><b>One report per tile.</b> Each number on the dashboard is its own saved report in a Governance folder, named the same as the tile. Anyone can click through and see the rows behind it.</li>
+<li><b>Definitions written down.</b> Each report's description holds its definition, so the explanation travels with the number.</li>
+<li><b>Monthly snapshot.</b> A reporting snapshot copies the key totals to a custom object on the 15th. That history powers the "since last packet" note and the line against last year.</li>
+<li><b>Running user and access.</b> The dashboard runs as a user who can see all giving, and is shared only with leadership. Director-level giving isn't visible to everyone who can see the board's roster.</li>
+<li><b>Subscription.</b> The chair and the development director get it by email on the first of each month.</li>
+</ol><h2 id="decisions">Key decisions</h2><ul>
+<li><b>Participation before dollars.</b> Funders and board chairs ask about 100% participation first, so it leads the Board tab.</li>
+<li><b>Count each gift once.</b> Soft credits give directors credit for gifts they direct without adding the same money twice to the total.</li>
+<li><b>Pledges beside, never inside.</b> Mixing promised and received money is the most common reason two reports disagree.</li>
+<li><b>People, not automation, for the last few.</b> The dashboard shows who hasn't given yet. The chair reaches out personally.</li>
+<li><b>A definition on every number.</b> The goal isn't more charts. It's ending the "which number is right?" conversation.</li>
+</ul><h2 id="testing">How I'd check it</h2><ul>
+<li>Pick three directors and add up their gifts and soft credits by hand from the record pages. Compare with the dashboard.</li>
+<li>Reconcile the year's Closed Won total with finance's monthly revenue report, and list each difference with its reason (timing, in-kind valuation, pledges).</li>
+<li>Log in as a staff user without leadership access and confirm director giving isn't visible.</li>
+<li>After the first snapshot runs, check that "since last packet" matches the change in the underlying report.</li>
+</ul></article></div>
+
+<footer><div class="wrap"><span>&copy; 2026 Yvonne Guo</span><span><a href="mailto:yutong.g.work@gmail.com">yutong.g.work@gmail.com</a> &nbsp;&middot;&nbsp; <a href="../Yvonne_Guo_Resume.pdf" target="_blank" rel="noopener">Resume</a></span></div></footer>
+<script src="../js/main.js"></script>
+<script src="../js/d3.min.js"></script>
+<script src="../js/govdash.js"></script>
+</body>
+</html>
