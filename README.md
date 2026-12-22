@@ -2,7 +2,7 @@ Yvonne (Yutong) Guo · Salesforce Portfolio
 
 Nonprofit Salesforce Administrator & Business Analyst · New York 2× Salesforce Certified: Administrator | Business Analyst
 
-🌐 Live site: yvonneguony.github.io/salesforce ✉️ Email: yutong.g.work@gmail.com 📄 Resume and portfolio PDF: Yvonne_Guo_Resume.pdf
+🌐 Live site: yvonneguony.github.io/salesforce ✉️ Email: yutong.g.work@gmail.com
 
 Hi, I'm Yvonne
 
@@ -21,21 +21,6 @@ Custom objects
 Permission sets
 Light SOQL and Developer Console
 FormAssembly, DataGroomr, PDF Butler, Data Loader
-What's in the portfolio
-
-Sixteen case studies grouped by the kind of work a nonprofit does. Each one starts with what staff asked for, then shows the Salesforce setup, the flow or data model, a working demo, and how I tested it.
-
-Area	Case studies
-Fundraising	Year-end giving · Gala
-Leadership reporting	Governance dashboard · Program metrics and grant reports
-Events	Hybrid event registration · Paid events · Reminders and capacity
-Applications and grants	Fellowship application and review · Travel grants
-Membership	The yearly membership cycle
-Integrations	Integrations and data loading
-Data, access, and training	Data quality · Permission sets · Training and user guides
-Tools	Partner map · Speaker finder
-
-Each case is labeled Built (set up in a real org) or Design & prototype (a design with a working demo).
 
 About the data: every name, organization, amount, and record ID in the demos is made up. No real member, donor, or staff data is in this repository.
 
