@@ -10,7 +10,8 @@ function show(i){
   const t=D.types[i], core=[], common=[];
   D.patterns.forEach(p=>{const v=t.m[p.slug]; if(v===2)core.push(p); else if(v===1)common.push(p);});
   out.innerHTML=`<p class="td-ex">${t.ex}</p><h3>Core to the work</h3><div class="td-grid">${core.map(card).join('')}</div>`+
-    (common.length?`<h3>Also common</h3><div class="td-grid sm">${common.map(card).join('')}</div>`:'');
+    (common.length?`<h3>Also common</h3><div class="td-grid sm">${common.map(card).join('')}</div>`:'')+
+    ((D.svc||{})[t.name]?`<h3>Service and industry cloud cases</h3><div class="td-grid">${D.svc[t.name].map(c=>`<a class="td-card" href="${c.href}"><b>${c.title}</b><em>Open the case &rarr;</em></a>`).join('')}</div>`:'');
 }
 D.types.forEach((t,i)=>{const b=document.createElement('button');b.type='button';b.className='chip';b.setAttribute('role','tab');b.textContent=t.name;b.onclick=()=>show(i);list.appendChild(b);});
 show(0);
